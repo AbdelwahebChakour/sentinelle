@@ -50,3 +50,17 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Lancer les tests
         run: pytest
+
+  securite:
+    name: Sécurité du code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Chercher les failles moyennes et hautes
+        run: bandit -r sentinelle outils -ll

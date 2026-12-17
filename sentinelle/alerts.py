@@ -33,4 +33,4 @@ def send_webhook(alerts, url=None):
     if not alerts or not url:
         return
     lines = [f"[{a.kind}] {a.source} -> {a.target} : {a.detail}" for a in alerts]
-    requests.post(url, json={"content": "\n".join(lines)})
+    requests.post(url, json={"content": "\n".join(lines)}, timeout=10)

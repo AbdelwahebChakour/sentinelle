@@ -62,3 +62,18 @@ pytest
 Les tests fabriquent les paquets à la main avec Scapy (par exemple `IP(dst="10.0.0.2") / TCP(dport=22, flags="S")`) : ils ne demandent ni droits root ni accès au réseau.
 
 Les captures de `samples/` se régénèrent avec `python outils/generer_samples.py` (aucun paquet n'est envoyé).
+
+## Intégration continue
+
+La CI (GitHub Actions, fichier `.github/workflows/ci.yml`) se lance sur chaque pull request, à chaque push sur `main`, et à la main depuis l'onglet Actions.
+
+| Job | Outil | Ce qu'il vérifie |
+|---|---|---|
+| Dépendances | `pip` | Les dépendances s'installent à des versions fixées, avec un cache |
+| Lint et style | `ruff` | Le code n'a pas d'erreurs évidentes et respecte le formatage |
+| Tests | `pytest` | Les détecteurs reconnaissent les bons paquets, et le rapport HTML se génère |
+| Sécurité du code | `bandit` | Le code n'a pas de faille de sévérité moyenne ou haute |
+| Dépendances vulnérables | `pip-audit` | Aucune dépendance n'a de faille connue |
+| Secrets commités | `gitleaks` | Aucun mot de passe ni clé dans les commits ; un lancement manuel analyse tout l'historique |
+
+La CI n'exécute aucune capture réseau et n'envoie aucune attaque : les tests fabriquent leurs paquets en mémoire avec Scapy.

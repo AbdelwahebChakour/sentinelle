@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Rapport Sentinelle</title>
+</head>
+<body>
+  <h1>Rapport : {{ capture }}</h1>
+  <p>{{ alerts|length }} alerte(s)</p>
+  <ul>
+    {% for a in alerts %}
+    <li>[{{ a.kind }}] {{ a.source }} -&gt; {{ a.target }} : {{ a.detail }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

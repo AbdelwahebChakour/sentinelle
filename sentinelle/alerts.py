@@ -1,9 +1,9 @@
 """Envoi des alertes par mail."""
 
 import smtplib
+from email.message import EmailMessage
 
 import requests
-from email.message import EmailMessage
 
 from sentinelle import config
 

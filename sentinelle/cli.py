@@ -1,14 +1,13 @@
 """Point d'entrée en ligne de commande.
 
-    python -m sentinelle analyse samples/scan.pcap
-    sudo python -m sentinelle live --iface eth0   (capture réelle, droits root)
+python -m sentinelle analyse samples/scan.pcap
+sudo python -m sentinelle live --iface eth0   (capture réelle, droits root)
 """
 
 import argparse
-import os
-import sys
 
 from scapy.all import rdpcap, sniff
+from scapy.error import Scapy_Exception
 
 from sentinelle.alerts import send_email, send_webhook
 from sentinelle.detectors import run_all
@@ -25,7 +24,7 @@ def print_alerts(alerts):
 def analyse(path, mail=False, report=None):
     try:
         packets = rdpcap(path)
-    except:
+    except (OSError, Scapy_Exception):
         print(f"Impossible de lire {path}")
         return 1
     alerts = run_all(packets)
@@ -51,7 +50,9 @@ def main(argv=None):
 
     p_analyse = commands.add_parser("analyse", help="analyser un fichier pcap")
     p_analyse.add_argument("pcap")
-    p_analyse.add_argument("--mail", action="store_true", help="envoyer les alertes par mail")
+    p_analyse.add_argument(
+        "--mail", action="store_true", help="envoyer les alertes par mail"
+    )
     p_analyse.add_argument("--rapport", help="écrire un rapport HTML dans ce fichier")
 
     p_live = commands.add_parser("live", help="capturer et analyser en direct")

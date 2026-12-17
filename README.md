@@ -1,4 +1,4 @@
-# Sentinelle
+# Sentinelle (TP ABDELWAHEB CHAKOUR)
 
 Sentinelle est un petit NIDS (système de détection d'intrusion réseau) écrit en Python avec [Scapy](https://scapy.net/). Il analyse une capture réseau (fichier `.pcap`) et signale les comportements suspects :
 
